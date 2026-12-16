@@ -3,8 +3,8 @@
   "short_name": "Home Finance",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#faf7f3",
-  "theme_color": "#faf7f3",
+  "background_color": "#F3E8DC",
+  "theme_color": "#F3E8DC",
   "icons": [
     {
       "src": "icon-192.png",
