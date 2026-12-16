@@ -31,7 +31,7 @@
 <script>
 (()=>{const $=id=>document.getElementById(id),fmt=n=>'Rp '+Math.round(Number(n)||0).toLocaleString('id-ID'),pad=n=>String(n).padStart(2,'0'),today=()=>{let d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())},exp=['Groceries','Daily Meals & Food','Kids & School','Nanny & Household Staff','Utilities & Bills','Housing / Rent','Transportation','Medical & Pharmacy','Shopping','Personal Care','Entertainment & Family','Home Maintenance','Subscriptions','Other','Charity'],inc=['Salary - Me','Salary - Husband','Business / Side Income','Investment','Bonus / THR','Other Income'];let sb,user,tx=[],acc=[],bud=[],goals=[],type='expense',m=new Date().getMonth(),y=new Date().getFullYear(),backup=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const moneyDigits=v=>String(v??'').replace(/\\D/g,'');
+const moneyDigits=v=>String(v??'').replace(/\D/g,'');
 const moneyValue=v=>Number(moneyDigits(v)||0);
 function formatMoneyInput(el){let digits=moneyDigits(el.value);el.value=digits?Number(digits).toLocaleString('id-ID'):(el.value===''?'':'');}
 ['amount','opening','budgetAmt','goalTarget'].forEach(id=>{let el=$(id);if(el){el.addEventListener('input',()=>{let pos=el.selectionStart,old=el.value.length;formatMoneyInput(el);let delta=el.value.length-old;try{el.setSelectionRange(Math.max(0,pos+delta),Math.max(0,pos+delta))}catch{}});el.addEventListener('blur',()=>formatMoneyInput(el));}});
